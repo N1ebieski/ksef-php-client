@@ -62,7 +62,7 @@ function readConverterArguments(string $file): array
 test('watermark is passed to the converter as one argument and is not run by a shell', function (string $watermark) use (&$files): void {
     $watermark = str_replace('{marker}', $files['marker'], $watermark);
 
-    $pdfs = new GeneratePDFHandler()->handle(new GeneratePDFAction(
+    $pdfs = (new GeneratePDFHandler())->handle(new GeneratePDFAction(
         ksefFeInvoiceConverterPath: KsefFeInvoiceConverterPath::from($files['converter']),
         nodePath: '/bin/sh',
         invoiceDocument: '<Faktura/>',
@@ -89,7 +89,7 @@ test('converter receives all invoice options in the same order as before', funct
         QRCode::from('raw2', 'https://qr-test.ksef.mf.gov.pl/certificate/Nip/6669666924/6669666924/01AB/aGFzaA/c2ln'),
     );
 
-    new GeneratePDFHandler()->handle(new GeneratePDFAction(
+    (new GeneratePDFHandler())->handle(new GeneratePDFAction(
         ksefFeInvoiceConverterPath: KsefFeInvoiceConverterPath::from($files['converter']),
         nodePath: '/bin/sh',
         invoiceDocument: '<Faktura/>',
@@ -112,7 +112,7 @@ test('converter receives all invoice options in the same order as before', funct
 })->skipOnWindows();
 
 test('upo gets no invoice options', function () use (&$files): void {
-    $pdfs = new GeneratePDFHandler()->handle(new GeneratePDFAction(
+    $pdfs = (new GeneratePDFHandler())->handle(new GeneratePDFAction(
         ksefFeInvoiceConverterPath: KsefFeInvoiceConverterPath::from($files['converter']),
         nodePath: '/bin/sh',
         upoDocument: '<UPO/>',
