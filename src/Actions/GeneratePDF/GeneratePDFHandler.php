@@ -89,24 +89,33 @@ final class GeneratePDFHandler extends AbstractHandler
         return new KsefPDFs(...$pdfs);
     }
 
-    private function getCommand(GeneratePDFAction $action, string $key, string $xmlFile, string $pdfFile): string
+    /**
+     * The command is passed to proc_open() as an argument list, so no shell parses it
+     * and option values (e.g. the watermark text) reach the converter verbatim.
+     *
+     * @return list<string>
+     */
+    private function getCommand(GeneratePDFAction $action, string $key, string $xmlFile, string $pdfFile): array
     {
-        $command = "{$action->nodePath} {$action->ksefFeInvoiceConverterPath->value} {$key} {$xmlFile} {$pdfFile}";
+        $command = [$action->nodePath, $action->ksefFeInvoiceConverterPath->value, $key, $xmlFile, $pdfFile];
 
         if ( ! in_array($key, ['invoice', 'confirmation'], true)) {
             return $command;
         }
 
         if ($action->qrCodes?->code1 instanceof QRCode) {
-            $command .= " --qr-code {$action->qrCodes->code1->url}";
+            $command[] = '--qr-code';
+            $command[] = $action->qrCodes->code1->url->value;
         }
 
         if ($action->qrCodes?->code2 instanceof QRCode) {
-            $command .= " --qr-code2 {$action->qrCodes->code2->url}";
+            $command[] = '--qr-code2';
+            $command[] = $action->qrCodes->code2->url->value;
         }
 
         if ($action->watermark !== null) {
-            $command .= " --watermark \"{$action->watermark}\"";
+            $command[] = '--watermark';
+            $command[] = $action->watermark;
         }
 
         if ($key !== 'invoice') {
@@ -114,11 +123,13 @@ final class GeneratePDFHandler extends AbstractHandler
         }
 
         if ($action->ksefNumber instanceof KsefNumber) {
-            $command .= " --nr-ksef {$action->ksefNumber->value}";
+            $command[] = '--nr-ksef';
+            $command[] = $action->ksefNumber->value;
         }
 
         if ($action->acquisitionDate instanceof DateTimeInterface) {
-            $command .= " --ac-date {$action->acquisitionDate->format('d.m.Y')}";
+            $command[] = '--ac-date';
+            $command[] = $action->acquisitionDate->format('d.m.Y');
         }
 
         return $command;
