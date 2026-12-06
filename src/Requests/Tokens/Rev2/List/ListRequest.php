@@ -35,7 +35,7 @@ final class ListRequest extends AbstractRequest implements ParametersInterface, 
 
     public function toParameters(): array
     {
-        /** @var array<string, mixed> $parameters */
+        /** @var array<string, mixed> */
         return $this->toArray(only: [
             'status',
             'description',
