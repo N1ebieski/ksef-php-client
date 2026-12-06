@@ -10,7 +10,7 @@ final class EmailRule extends AbstractRule
 {
     public function handle(string $value, ?string $attribute = null): void
     {
-        if (filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
+        if (filter_var(trim($value), FILTER_VALIDATE_EMAIL) === false) {
             $this->throwRuleValidationException('Invalid email format.', $attribute);
         }
     }
