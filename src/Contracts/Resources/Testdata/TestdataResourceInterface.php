@@ -12,6 +12,7 @@ use N1ebieski\KSEFClient\Contracts\Resources\Testdata\Permissions\PermissionsRes
 use N1ebieski\KSEFClient\Contracts\Resources\Testdata\Person\PersonResourceInterface;
 use N1ebieski\KSEFClient\Contracts\Resources\Testdata\RateLimits\RateLimitsResourceInterface;
 use N1ebieski\KSEFClient\Contracts\Resources\Testdata\Subject\SubjectResourceInterface;
+use N1ebieski\KSEFClient\Contracts\Resources\Testdata\Tokens\TokensResourceInterface;
 
 interface TestdataResourceInterface
 {
@@ -30,4 +31,6 @@ interface TestdataResourceInterface
     public function certificates(): CertificatesResourceInterface;
 
     public function permissions(): PermissionsResourceInterface;
+
+    public function tokens(): TokensResourceInterface;
 }
