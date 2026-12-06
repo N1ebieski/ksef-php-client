@@ -7,7 +7,6 @@ namespace N1ebieski\KSEFClient\Support;
 use Closure;
 use DateTimeInterface;
 use N1ebieski\KSEFClient\Contracts\ArrayableInterface;
-use N1ebieski\KSEFClient\Contracts\CSRInterface;
 use N1ebieski\KSEFClient\Contracts\OriginalInterface;
 use N1ebieski\KSEFClient\Contracts\ValueAwareInterface;
 use N1ebieski\KSEFClient\ValueObjects\Support\KeyType;

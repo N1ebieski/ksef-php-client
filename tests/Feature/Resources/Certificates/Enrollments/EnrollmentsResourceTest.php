@@ -12,6 +12,7 @@ use N1ebieski\KSEFClient\Support\Env;
 use N1ebieski\KSEFClient\Support\Utility;
 use N1ebieski\KSEFClient\Tests\Feature\AbstractTestCase;
 use N1ebieski\KSEFClient\ValueObjects\NIP;
+use RuntimeException;
 use Throwable;
 
 /** @var AbstractTestCase $this */
@@ -65,9 +66,14 @@ test('enrolls a certificate restricted to an organizational unit', function (): 
         ])->object();
 
         expect($queryResponse->certificates)->toHaveCount(1);
-        expect($queryResponse->certificates[0])->toHaveProperty('contextIdentifier');
 
-        $contextIdentifier = $queryResponse->certificates[0]->contextIdentifier;
+        $certificate = $queryResponse->certificates[0];
+
+        if ( ! isset($certificate->contextIdentifier)) {
+            throw new RuntimeException('Certificate response is missing its context identifier.');
+        }
+
+        $contextIdentifier = $certificate->contextIdentifier;
 
         expect($contextIdentifier->type)->toBe($organizationalUnitName->getType());
         expect($contextIdentifier->value)->toBe((string) $organizationalUnitName);
