@@ -1,4 +1,3 @@
-
 ![1920x810](https://github.com/user-attachments/assets/7db28b6a-80fc-4651-9d07-f04aad6ec8c7)
 
 # KSEF PHP Client
@@ -41,12 +40,14 @@ Main features:
     - [Auth](#auth)
         - [Auth Challenge](#auth-challenge)
         - [Auth Xades Signature](#auth-xades-signature)
-        - [Auth Status](#auth-status)
+        - [Auth Status (rev2)](#auth-status-rev2)
+        - [Auth Status (deprecated)](#auth-status-deprecated)
         - [Auth Token](#auth-token)
             - [Auth Token Redeem](#auth-token-redeem)
             - [Auth Token Refresh](#auth-token-refresh)
         - [Auth Sessions](#auth-sessions)
-            - [Auth Session List](#auth-sessions-list)
+            - [Auth Session List (rev2)](#auth-sessions-list-rev2)
+            - [Auth Session List (deprecated)](#auth-sessions-list-deprecated)
             - [Auth Session Revoke Current](#auth-sessions-revoke-current)
             - [Auth Session Revoke](#auth-sessions-revoke)
     - [Limits](#limits)
@@ -127,9 +128,13 @@ Main features:
         - [Certificates Revoke](#certificates-revoke)
         - [Certificates Query](#certificates-query)
     - [Tokens](#tokens)
-        - [Tokens Create](#tokens-create)
-        - [Tokens List](#tokens-list)
-        - [Tokens Status](#tokens-status)
+        - [Tokens Create (rev2)](#tokens-create-rev2)
+        - [Tokens Create (deprecated)](#tokens-create-deprecated)
+        - [Tokens List (rev2)](#tokens-list-rev2)
+        - [Tokens List (deprecated)](#tokens-list-deprecated)
+        - [Tokens Status (rev2)](#tokens-status-rev2)
+        - [Tokens Status (deprecated)](#tokens-status-deprecated)
+        - [Tokens Approve](#tokens-approve)
         - [Tokens Revoke](#tokens-revoke)
     - [Collective Identifiers](#collective-identifiers)
         - [Collective Identifiers Create](#collective-identifiers-create)
@@ -153,6 +158,8 @@ Main features:
         - [Testdata Permissions](#testdata-permissions)
             - [Testdata Permissions Grants](#testdata-permissions-grants)
             - [Testdata Permissions Revoke](#testdata-permissions-revoke)
+        - [Testdata Tokens](#testdata-tokens)
+            - [Testdata Tokens Expire Approval](#testdata-tokens-expire-approval)
         - [Testdata Limits](#testdata-limits)
             - [Testdata Limits Context](#testdata-limits-context)
                 - [Testdata Limits Context Session](#testdata-limits-context-session)
@@ -495,7 +502,23 @@ $response = $client->auth()->xadesSignature(
 
 <details>
     <summary>
-        <h4>Auth Status</h4>
+        <h4>Auth Status (rev2)</h4>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Uzyskiwanie-dostepu/paths/~1auth~1rev2~1%7BreferenceNumber%7D/get
+
+```php
+use N1ebieski\KSEFClient\Requests\Auth\Rev2\Status\StatusRequest;
+
+$response = $client->auth()->rev2()->status(
+    new StatusRequest(...)
+)->object();
+```
+</details>
+
+<details>
+    <summary>
+        <h4>Auth Status (deprecated)</h4>
     </summary>
 
 https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Uzyskiwanie-dostepu/paths/~1auth~1%7BreferenceNumber%7D/get
@@ -539,7 +562,7 @@ $response = $client->auth()->token()->refresh()->object();
 
 <details>
     <summary>
-        <h5>Auth Sessions list</h5>
+        <h5>Auth Sessions list (deprecated)</h5>
     </summary>
 
 https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Aktywne-sesje/paths/~1auth~1sessions/get
@@ -548,6 +571,22 @@ https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Aktywne-sesje/paths/~1aut
 use N1ebieski\KSEFClient\Requests\Auth\Sessions\List\ListRequest;
 
 $response = $client->auth()->sessions()->list(
+    new ListRequest(...)
+)->object();
+```
+</details>
+
+<details>
+    <summary>
+        <h5>Auth Sessions list (rev2)</h5>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Aktywne-sesje/paths/~1auth~1sessions~1rev2/get
+
+```php
+use N1ebieski\KSEFClient\Requests\Auth\Sessions\Rev2\List\ListRequest;
+
+$response = $client->auth()->sessions()->rev2()->list(
     new ListRequest(...)
 )->object();
 ```
@@ -1415,7 +1454,7 @@ $response = $client->certificates()->query(
 
 <details>
     <summary>
-        <h4>Tokens Create</h4>
+        <h4>Tokens Create (deprecated)</h4>
     </summary>
 
 https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Tokeny-KSeF/paths/~1tokens/post
@@ -1431,7 +1470,23 @@ $response = $client->tokens()->create(
 
 <details>
     <summary>
-        <h4>Tokens List</h4>
+        <h4>Tokens Create (rev2)</h4>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Tokeny-KSeF/paths/~1tokens~1rev2/post
+
+```php
+use N1ebieski\KSEFClient\Requests\Tokens\Rev2\Create\CreateRequest;
+
+$response = $client->tokens()->rev2()->create(
+    new CreateRequest(...)
+)->object();
+```
+</details>
+
+<details>
+    <summary>
+        <h4>Tokens List (deprecated)</h4>
     </summary>
 
 https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Tokeny-KSeF/paths/~1tokens/get
@@ -1447,7 +1502,23 @@ $response = $client->tokens()->list(
 
 <details>
     <summary>
-        <h4>Tokens Status</h4>
+        <h4>Tokens List (rev2)</h4>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Tokeny-KSeF/paths/~1tokens~1rev2/get
+
+```php
+use N1ebieski\KSEFClient\Requests\Tokens\Rev2\List\ListRequest;
+
+$response = $client->tokens()->rev2()->list(
+    new ListRequest(...)
+)->object();
+```
+</details>
+
+<details>
+    <summary>
+        <h4>Tokens Status (deprecated)</h4>
     </summary>
 
 https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Tokeny-KSeF/paths/~1tokens~1%7BreferenceNumber%7D/get
@@ -1455,7 +1526,23 @@ https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Tokeny-KSeF/paths/~1token
 ```php
 use N1ebieski\KSEFClient\Requests\Tokens\Status\StatusRequest;
 
-$response = $client->tokens()->list(
+$response = $client->tokens()->status(
+    new StatusRequest(...)
+)->object();
+```
+</details>
+
+<details>
+    <summary>
+        <h4>Tokens Status (rev2)</h4>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Tokeny-KSeF/paths/~1tokens~1rev2~1%7BreferenceNumber%7D/get
+
+```php
+use N1ebieski\KSEFClient\Requests\Tokens\Rev2\Status\StatusRequest;
+
+$response = $client->tokens()->rev2()->status(
     new StatusRequest(...)
 )->object();
 ```
@@ -1473,6 +1560,22 @@ use N1ebieski\KSEFClient\Requests\Tokens\Revoke\RevokeRequest;
 
 $response = $client->tokens()->revoke(
     new RevokeRequest(...)
+)->status();
+```
+</details>
+
+<details>
+    <summary>
+        <h4>Tokens Approve</h4>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Tokeny-KSeF/paths/~1tokens~1%7BreferenceNumber%7D~1approve/post
+
+```php
+use N1ebieski\KSEFClient\Requests\Tokens\Approve\ApproveRequest;
+
+$response = $client->tokens()->approve(
+    new ApproveRequest(...)
 )->status();
 ```
 </details>
@@ -1679,6 +1782,24 @@ use N1ebieski\KSEFClient\Requests\Testdata\Context\Unblock\UnblockRequest;
 
 $response = $client->testdata()->context()->unblock(
     new UnblockRequest(...)
+)->status();
+```
+</details>
+
+#### Testdata Tokens
+
+<details>
+    <summary>
+        <h5>Testdata Tokens Expire Approval</h5>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Tokeny-KSeF/paths/~1testdata~1tokens~1%7BreferenceNumber%7D~1expire-approval/post
+
+```php
+use N1ebieski\KSEFClient\Requests\Testdata\Tokens\ExpireApproval\ExpireApprovalRequest;
+
+$response = $client->testdata()->tokens()->expireApproval(
+    new ExpireApprovalRequest(...)
 )->status();
 ```
 </details>

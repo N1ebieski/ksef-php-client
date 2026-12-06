@@ -77,7 +77,7 @@ final class Arr
                 $value instanceof ArrayableInterface => $value->toArray($keyType),
                 $value instanceof OriginalInterface => $value->toOriginal(),
                 $value instanceof ValueAwareInterface => $value->value,
-                $value instanceof DateTimeInterface => $value->format('Y-m-d\TH:i:s'),
+                $value instanceof DateTimeInterface => $value->format('Y-m-d\TH:i:sP'),
                 default => $value
             };
         }

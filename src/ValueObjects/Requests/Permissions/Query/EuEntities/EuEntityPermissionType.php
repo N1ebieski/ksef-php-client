@@ -15,4 +15,6 @@ enum EuEntityPermissionType: string implements EnumInterface
     case InvoiceRead = 'InvoiceRead';
 
     case Introspection = 'Introspection';
+
+    case CollectiveIdentifierManage = 'CollectiveIdentifierManage';
 }

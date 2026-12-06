@@ -17,6 +17,7 @@ use N1ebieski\KSEFClient\Resources\Testdata\Permissions\PermissionsResource;
 use N1ebieski\KSEFClient\Resources\Testdata\Person\PersonResource;
 use N1ebieski\KSEFClient\Resources\Testdata\RateLimits\RateLimitsResource;
 use N1ebieski\KSEFClient\Resources\Testdata\Subject\SubjectResource;
+use N1ebieski\KSEFClient\Resources\Testdata\Tokens\TokensResource;
 use Throwable;
 
 final class TestdataResource extends AbstractResource implements TestdataResourceInterface
@@ -95,6 +96,15 @@ final class TestdataResource extends AbstractResource implements TestdataResourc
     {
         try {
             return new PermissionsResource($this->client, $this->exceptionHandler, $this->valinorCache);
+        } catch (Throwable $throwable) {
+            throw $this->exceptionHandler->handle($throwable);
+        }
+    }
+
+    public function tokens(): TokensResource
+    {
+        try {
+            return new TokensResource($this->client, $this->exceptionHandler, $this->valinorCache);
         } catch (Throwable $throwable) {
             throw $this->exceptionHandler->handle($throwable);
         }

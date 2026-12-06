@@ -29,7 +29,7 @@ final class ConvertEcdsaDerToRawHandler extends AbstractHandler
         }
 
         $seqLen = $data[$offset++];
-        if ($seqLen & 0x80) { //@phpstan-ignore-line
+        if ($seqLen & 0x80) {
             $lenBytes = $seqLen & 0x7F;
             $seqLen = 0;
             for ($i = 0; $i < $lenBytes; $i++) {

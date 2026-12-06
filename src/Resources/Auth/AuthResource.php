@@ -11,6 +11,7 @@ use N1ebieski\KSEFClient\Contracts\Exception\ExceptionHandlerInterface;
 use N1ebieski\KSEFClient\Contracts\HttpClient\HttpClientInterface;
 use N1ebieski\KSEFClient\Contracts\HttpClient\ResponseInterface;
 use N1ebieski\KSEFClient\Contracts\Resources\Auth\AuthResourceInterface;
+use N1ebieski\KSEFClient\Contracts\Resources\Auth\Rev2\Rev2ResourceInterface;
 use N1ebieski\KSEFClient\DTOs\Config;
 use N1ebieski\KSEFClient\Requests\Auth\Challenge\ChallengeHandler;
 use N1ebieski\KSEFClient\Requests\Auth\KsefToken\KsefTokenHandler;
@@ -21,6 +22,7 @@ use N1ebieski\KSEFClient\Requests\Auth\XadesSignature\XadesSignatureHandler;
 use N1ebieski\KSEFClient\Requests\Auth\XadesSignature\XadesSignatureRequest;
 use N1ebieski\KSEFClient\Requests\Auth\XadesSignature\XadesSignatureXmlRequest;
 use N1ebieski\KSEFClient\Resources\AbstractResource;
+use N1ebieski\KSEFClient\Resources\Auth\Rev2\Rev2Resource;
 use N1ebieski\KSEFClient\Resources\Auth\Sessions\SessionsResource;
 use N1ebieski\KSEFClient\Resources\Auth\Token\TokenResource;
 use Throwable;
@@ -82,6 +84,15 @@ final class AuthResource extends AbstractResource implements AuthResourceInterfa
             }
 
             return new StatusHandler($this->client)->handle($request);
+        } catch (Throwable $throwable) {
+            throw $this->exceptionHandler->handle($throwable);
+        }
+    }
+
+    public function rev2(): Rev2ResourceInterface
+    {
+        try {
+            return new Rev2Resource($this->client, $this->exceptionHandler, $this->valinorCache);
         } catch (Throwable $throwable) {
             throw $this->exceptionHandler->handle($throwable);
         }
