@@ -188,6 +188,13 @@ test('test validation rules without attribute', function (string $attribute, mix
     });
 })->with('rules');
 
+test('email rule accepts an email with a leading space', function (): void {
+    expect(fn () => Validator::validate(
+        ' test@example.com',
+        rules: [new EmailRule()]
+    ))->not()->toThrow(RuleValidationException::class);
+});
+
 test('test validation rules with attribute', function (string $attribute, mixed $value, array $rules): void {
     /** @var array<int, AbstractRule> $rules */
     expect(fn () => Validator::validate(
