@@ -14,6 +14,7 @@ use N1ebieski\KSEFClient\Requests\Tokens\Approve\ApproveHandler;
 use N1ebieski\KSEFClient\Requests\Tokens\Approve\ApproveRequest;
 use N1ebieski\KSEFClient\Requests\Tokens\Create\CreateHandler;
 use N1ebieski\KSEFClient\Requests\Tokens\Create\CreateRequest;
+use N1ebieski\KSEFClient\Requests\Tokens\Limits\LimitsHandler;
 use N1ebieski\KSEFClient\Requests\Tokens\List\ListHandler;
 use N1ebieski\KSEFClient\Requests\Tokens\List\ListRequest;
 use N1ebieski\KSEFClient\Requests\Tokens\Revoke\RevokeHandler;
@@ -37,6 +38,15 @@ final class TokensResource extends AbstractResource implements TokensResourceInt
     {
         try {
             return new Rev2Resource($this->client, $this->exceptionHandler, $this->valinorCache);
+        } catch (Throwable $throwable) {
+            throw $this->exceptionHandler->handle($throwable);
+        }
+    }
+
+    public function limits(): ResponseInterface
+    {
+        try {
+            return new LimitsHandler($this->client)->handle();
         } catch (Throwable $throwable) {
             throw $this->exceptionHandler->handle($throwable);
         }

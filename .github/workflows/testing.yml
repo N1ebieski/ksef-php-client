@@ -51,7 +51,7 @@ jobs:
             mkdir -p ./scripts
             mkdir -p ./config/certificates/testing
 
-            for i in 4 2 3; do
+            for i in 4 2 3 5; do
               NIP="666966692$i"
               VAR_NAME="SIGNATURE_NIP_$i"
               echo "${!VAR_NAME}" > ./scripts/signature-nip.txt
@@ -79,6 +79,7 @@ jobs:
           SIGNATURE_NIP_2: ${{ vars.SIGNATURE_NIP_2 }}
           SIGNATURE_NIP_3: ${{ vars.SIGNATURE_NIP_3 }}
           SIGNATURE_NIP_4: ${{ vars.SIGNATURE_NIP_4 }}
+          SIGNATURE_NIP_5: ${{ vars.SIGNATURE_NIP_5 }}
 
       - name: Setup tmp
         run: |

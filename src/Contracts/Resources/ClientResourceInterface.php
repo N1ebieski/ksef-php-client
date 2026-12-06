@@ -9,6 +9,7 @@ use N1ebieski\KSEFClient\Contracts\HttpClient\ResponseInterface;
 use N1ebieski\KSEFClient\Contracts\Resources\Auth\AuthResourceInterface;
 use N1ebieski\KSEFClient\Contracts\Resources\Certificates\CertificatesResourceInterface;
 use N1ebieski\KSEFClient\Contracts\Resources\CollectiveIdentifiers\CollectiveIdentifiersResourceInterface;
+use N1ebieski\KSEFClient\Contracts\Resources\InternalIds\InternalIdsResourceInterface;
 use N1ebieski\KSEFClient\Contracts\Resources\Invoices\InvoicesResourceInterface;
 use N1ebieski\KSEFClient\Contracts\Resources\Latarnia\LatarniaResourceInterface;
 use N1ebieski\KSEFClient\Contracts\Resources\Limits\LimitsResourceInterface;
@@ -50,6 +51,8 @@ interface ClientResourceInterface
     public function invoices(): InvoicesResourceInterface;
 
     public function collectiveIdentifiers(): CollectiveIdentifiersResourceInterface;
+
+    public function internalIds(): InternalIdsResourceInterface;
 
     public function permissions(): PermissionsResourceInterface;
 

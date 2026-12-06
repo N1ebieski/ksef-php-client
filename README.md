@@ -128,6 +128,7 @@ Main features:
         - [Certificates Revoke](#certificates-revoke)
         - [Certificates Query](#certificates-query)
     - [Tokens](#tokens)
+        - [Tokens Limits](#tokens-limits)
         - [Tokens Create (rev2)](#tokens-create-rev2)
         - [Tokens Create (deprecated)](#tokens-create-deprecated)
         - [Tokens List (rev2)](#tokens-list-rev2)
@@ -136,6 +137,10 @@ Main features:
         - [Tokens Status (deprecated)](#tokens-status-deprecated)
         - [Tokens Approve](#tokens-approve)
         - [Tokens Revoke](#tokens-revoke)
+    - [Internal IDs](#internal-ids)
+        - [Internal IDs Create](#internal-ids-create)
+        - [Internal IDs Update](#internal-ids-update)
+        - [Internal IDs Query](#internal-ids-query)
     - [Collective Identifiers](#collective-identifiers)
         - [Collective Identifiers Create](#collective-identifiers-create)
         - [Collective Identifiers Invoices](#collective-identifiers-invoices)
@@ -1454,6 +1459,18 @@ $response = $client->certificates()->query(
 
 <details>
     <summary>
+        <h4>Tokens Limits</h4>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Tokeny-KSeF/paths/~1tokens~1limits/get
+
+```php
+$response = $client->tokens()->limits()->object();
+```
+</details>
+
+<details>
+    <summary>
         <h4>Tokens Create (deprecated)</h4>
     </summary>
 
@@ -1577,6 +1594,56 @@ use N1ebieski\KSEFClient\Requests\Tokens\Approve\ApproveRequest;
 $response = $client->tokens()->approve(
     new ApproveRequest(...)
 )->status();
+```
+</details>
+
+### Internal IDs
+
+<details>
+    <summary>
+        <h4>Internal IDs Create</h4>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Identyfikatory-wewnetrzne/paths/~1internal-ids/post
+
+```php
+use N1ebieski\KSEFClient\Requests\InternalIds\Create\CreateRequest;
+
+$response = $client->internalIds()->create(
+    new CreateRequest(...)
+)->status();
+```
+</details>
+
+<details>
+    <summary>
+        <h4>Internal IDs Update</h4>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Identyfikatory-wewnetrzne/paths/~1internal-ids~1%7BinternalId%7D/post
+
+```php
+use N1ebieski\KSEFClient\Requests\InternalIds\Update\UpdateRequest;
+
+$response = $client->internalIds()->update(
+    new UpdateRequest(...)
+)->status();
+```
+</details>
+
+<details>
+    <summary>
+        <h4>Internal IDs Query</h4>
+    </summary>
+
+https://api-test.ksef.mf.gov.pl/docs/v2/index.html#tag/Identyfikatory-wewnetrzne/paths/~1internal-ids~1query/post
+
+```php
+use N1ebieski\KSEFClient\Requests\InternalIds\Query\QueryRequest;
+
+$response = $client->internalIds()->query(
+    new QueryRequest(...)
+)->object();
 ```
 </details>
 
