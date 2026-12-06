@@ -34,6 +34,10 @@
 
         <env name="NIP_3" value="6669666923" />
         <env name="CERTIFICATE_PATH_3" value="config/certificates/testing/6669666923/certificate.p12" />
-        <env name="CERTIFICATE_PASSPHRASE_3" value="password" />        
+        <env name="CERTIFICATE_PASSPHRASE_3" value="password" />   
+        
+        <env name="NIP_4" value="6669666925" />
+        <env name="CERTIFICATE_PATH_4" value="config/certificates/testing/6669666925/certificate.p12" />
+        <env name="CERTIFICATE_PASSPHRASE_4" value="password" />          
     </php>
 </phpunit>

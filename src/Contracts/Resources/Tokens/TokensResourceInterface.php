@@ -16,6 +16,8 @@ interface TokensResourceInterface
 {
     public function rev2(): Rev2ResourceInterface;
 
+    public function limits(): ResponseInterface;
+
     /**
      * @param CreateRequest|array<string, mixed> $request
      *

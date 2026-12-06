@@ -13,12 +13,13 @@ use N1ebieski\KSEFClient\Contracts\HttpClient\HttpClientInterface;
 use N1ebieski\KSEFClient\Contracts\HttpClient\ResponseInterface;
 use N1ebieski\KSEFClient\Contracts\Resources\ClientResourceInterface;
 use N1ebieski\KSEFClient\DTOs\Config;
-use N1ebieski\KSEFClient\Resources\CollectiveIdentifiers\CollectiveIdentifiersResource;
 use N1ebieski\KSEFClient\Requests\Auth\Token\Refresh\RefreshHandler;
 use N1ebieski\KSEFClient\Requests\RateLimits\RateLimitsHandler;
 use N1ebieski\KSEFClient\Resources\AbstractResource;
 use N1ebieski\KSEFClient\Resources\Auth\AuthResource;
 use N1ebieski\KSEFClient\Resources\Certificates\CertificatesResource;
+use N1ebieski\KSEFClient\Resources\CollectiveIdentifiers\CollectiveIdentifiersResource;
+use N1ebieski\KSEFClient\Resources\InternalIds\InternalIdsResource;
 use N1ebieski\KSEFClient\Resources\Invoices\InvoicesResource;
 use N1ebieski\KSEFClient\Resources\Latarnia\LatarniaResource;
 use N1ebieski\KSEFClient\Resources\Limits\LimitsResource;
@@ -193,6 +194,17 @@ final class ClientResource extends AbstractResource implements ClientResourceInt
             $this->refreshTokenIfExpired();
 
             return new CollectiveIdentifiersResource($this->client, $this->exceptionHandler, $this->valinorCache);
+        } catch (Throwable $throwable) {
+            throw $this->exceptionHandler->handle($throwable);
+        }
+    }
+
+    public function internalIds(): InternalIdsResource
+    {
+        try {
+            $this->refreshTokenIfExpired();
+
+            return new InternalIdsResource($this->client, $this->exceptionHandler, $this->valinorCache);
         } catch (Throwable $throwable) {
             throw $this->exceptionHandler->handle($throwable);
         }
