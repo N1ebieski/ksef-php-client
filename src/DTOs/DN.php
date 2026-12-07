@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace N1ebieski\KSEFClient\DTOs;
 
-use N1ebieski\KSEFClient\Contracts\CSRInterface;
 use N1ebieski\KSEFClient\Support\AbstractDTO;
-use N1ebieski\KSEFClient\Support\Arr;
 use N1ebieski\KSEFClient\Support\Optional;
-use N1ebieski\KSEFClient\ValueObjects\Support\KeyType;
+use N1ebieski\KSEFClient\ValueObjects\InternalId;
+use N1ebieski\KSEFClient\ValueObjects\NIP;
+use N1ebieski\KSEFClient\ValueObjects\PeppolId;
 
 final class DN extends AbstractDTO
 {
@@ -21,26 +21,26 @@ final class DN extends AbstractDTO
         public readonly Optional | string $uniqueIdentifier = new Optional(),
         public readonly Optional | string $organizationName = new Optional(),
         public readonly Optional | string $organizationIdentifier = new Optional(),
-        public readonly Optional | string | CSRInterface $organizationalUnitName = new Optional(),
+        public readonly Optional | NIP | InternalId | PeppolId $organizationalUnitName = new Optional(),
     ) {
     }
 
     /**
-     * @param array<int, string> $keyTypeExcept
-     * @param array<int, string> $only
-     * @return array<string|int, mixed>
+     * @return array<string, mixed>
      */
-    public function toArray(
-        KeyType $keyType = KeyType::Camel,
-        array $keyTypeExcept = ['p_', 'uu_id'],
-        array $only = []
-    ): array {
-        $data = get_object_vars($this);
+    public function toCSR(): array
+    {
+        /** @var array<string, mixed> $data */
+        $data = $this->toArray();
 
-        if ($this->organizationalUnitName instanceof CSRInterface) {
-            $data['organizationalUnitName'] = $this->organizationalUnitName->toCSR();
+        if ( ! $this->organizationalUnitName instanceof Optional) {
+            $data['organizationalUnitName'] = sprintf(
+                '%s-%s',
+                strtolower($this->organizationalUnitName->getType()),
+                (string) $this->organizationalUnitName
+            );
         }
 
-        return Arr::normalize($data, $keyType, $keyTypeExcept, $only);
+        return $data;
     }
 }

@@ -21,7 +21,7 @@ final class CSRFactory extends AbstractFactory
             throw new RuntimeException('Unable to generate key');
         }
 
-        $csr = openssl_csr_new($dn->toArray(), $privateKey, ['digest_alg' => 'sha256']);
+        $csr = openssl_csr_new($dn->toCSR(), $privateKey, ['digest_alg' => 'sha256']);
 
         if ($csr === false) {
             throw new RuntimeException('Unable to generate CSR');

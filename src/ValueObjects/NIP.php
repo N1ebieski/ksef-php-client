@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace N1ebieski\KSEFClient\ValueObjects;
 
-use N1ebieski\KSEFClient\Contracts\CSRInterface;
 use N1ebieski\KSEFClient\Contracts\FromInterface;
 use N1ebieski\KSEFClient\Contracts\ValueAwareInterface;
 use N1ebieski\KSEFClient\Support\AbstractValueObject;
@@ -12,7 +11,7 @@ use N1ebieski\KSEFClient\Validator\Rules\String\RegexRule;
 use N1ebieski\KSEFClient\Validator\Validator;
 use Stringable;
 
-final class NIP extends AbstractValueObject implements FromInterface, Stringable, CSRInterface, ValueAwareInterface
+final class NIP extends AbstractValueObject implements FromInterface, Stringable, ValueAwareInterface
 {
     public readonly string $value;
 
@@ -38,10 +37,5 @@ final class NIP extends AbstractValueObject implements FromInterface, Stringable
     public function getType(): string
     {
         return 'Nip';
-    }
-
-    public function toCSR(): string
-    {
-        return sprintf('%s-%s', strtolower($this->getType()), $this->value);
     }
 }

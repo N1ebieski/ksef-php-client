@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace N1ebieski\KSEFClient\Tests\Unit\DTOs;
 
-use N1ebieski\KSEFClient\Contracts\CSRInterface;
 use N1ebieski\KSEFClient\DTOs\DN;
 use N1ebieski\KSEFClient\Factories\CSRFactory;
 use N1ebieski\KSEFClient\ValueObjects\InternalId;
@@ -17,20 +16,20 @@ dataset('organizational unit identifiers', [
     [new PeppolId('PPL123456'), 'peppolid-PPL123456'],
 ]);
 
-test('converts organizational unit identifiers to the CSR OU format', function (CSRInterface $identifier, string $expected): void {
+test('converts organizational unit identifiers to the CSR OU format', function (NIP | InternalId | PeppolId $identifier, string $expected): void {
     $dn = new DN(
         commonName: 'Test certificate',
         countryName: 'PL',
         organizationalUnitName: $identifier
     );
 
-    expect($dn->toArray())->toHaveKey('organizationalUnitName', $expected);
+    expect($dn->toCSR())->toHaveKey('organizationalUnitName', $expected);
 })->with('organizational unit identifiers');
 
 test('omits an unspecified organizational unit name', function (): void {
     $dn = new DN(commonName: 'Test certificate', countryName: 'PL');
 
-    expect($dn->toArray())->not->toHaveKey('organizationalUnitName');
+    expect($dn->toCSR())->not->toHaveKey('organizationalUnitName');
 });
 
 test('includes the organizational unit name in the generated CSR', function (): void {
