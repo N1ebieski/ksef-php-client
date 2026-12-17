@@ -37,6 +37,10 @@ use ReflectionProperty;
 
 pest()->extend(UnitAbstractTestCase::class)->in('Unit');
 pest()->extend(FeatureAbstractTestCase::class)->beforeAll(function (): void {
+    if ( ! Env::hasFile('KSEF_AUTH_CERTIFICATE_PATH_1')) {
+        return;
+    }
+
     $client = new ClientBuilder()
         ->withMode(Mode::Test)
         ->withIdentifier(Env::string('NIP_1'))
@@ -60,6 +64,12 @@ pest()->extend(FeatureAbstractTestCase::class)->beforeAll(function (): void {
         ]
     ]);
 })->beforeEach(function (): void {
+    if ( ! Env::hasFile('KSEF_AUTH_CERTIFICATE_PATH_1')) {
+        $this->markTestSkipped(
+            'The certificate file at the path configured by KSEF_AUTH_CERTIFICATE_PATH_1 is unavailable.'
+        );
+    }
+
     $client = new ClientBuilder()
         ->withMode(Mode::Test)
         ->build();
@@ -88,6 +98,17 @@ pest()->extend(FeatureAbstractTestCase::class)->beforeAll(function (): void {
     }
 })->in('Feature');
 
+/*
+|--------------------------------------------------------------------------
+| Expectations
+|--------------------------------------------------------------------------
+|
+| When you're writing tests, you often need to check that values meet certain conditions. The
+| "expect()" function gives you access to a set of "expectations" methods that you can use
+| to assert different things. Of course, you may extend the Expectation API at any time.
+|
+*/
+
 expect()->extend('toHaveReadonlyProperties', function (): ArchExpectation {
     /** @var Expectation<array<int, string>|string> $this */
     return Targeted::make(
@@ -101,17 +122,6 @@ expect()->extend('toHaveReadonlyProperties', function (): ArchExpectation {
         FileLineFinder::where(fn (string $line): bool => str_contains($line, 'class')),
     );
 });
-
-/*
-|--------------------------------------------------------------------------
-| Expectations
-|--------------------------------------------------------------------------
-|
-| When you're writing tests, you often need to check that values meet certain conditions. The
-| "expect()" function gives you access to a set of "expectations" methods that you can use
-| to assert different things. Of course, you may extend the Expectation API at any time.
-|
-*/
 
 /**
 * @param array<string, mixed> $data

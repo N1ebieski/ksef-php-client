@@ -128,4 +128,7 @@ test('create a collective identifier for invoices and list it as the buyer', fun
 
     $this->revokeCurrentSession($clientNip1);
     $this->revokeCurrentSession($clientNip2);
-});
+})->skip(
+    ! Env::hasFile('CERTIFICATE_PATH_2'),
+    'The certificate file at the path configured by CERTIFICATE_PATH_2 is unavailable.'
+);

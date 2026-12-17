@@ -222,7 +222,7 @@ test('create an offline invoice and send it', function (PrivateKeyType $privateK
 
     expect($response->getStatusCode())->toBe(200);
 
-    $contents = $response->getBody()->getContents();
+    $contents = html_entity_decode($response->getBody()->getContents(), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
     expect($contents)->toContain('Faktura nie została znaleziona w KSeF');
 
@@ -230,7 +230,7 @@ test('create an offline invoice and send it', function (PrivateKeyType $privateK
 
     expect($response->getStatusCode())->toBe(200);
 
-    $contents = $response->getBody()->getContents();
+    $contents = html_entity_decode($response->getBody()->getContents(), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
     expect($contents)->toContain('Weryfikacja prawidłowa');
 
@@ -273,7 +273,7 @@ test('create an offline invoice and send it', function (PrivateKeyType $privateK
 
     expect($response->getStatusCode())->toBe(200);
 
-    $contents = $response->getBody()->getContents();
+    $contents = html_entity_decode($response->getBody()->getContents(), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
     expect($contents)
         ->toContain('Faktura znajduje się w KSeF')
@@ -287,4 +287,7 @@ test('create an offline invoice and send it', function (PrivateKeyType $privateK
     expect($revokeCertificate)->toBe(204);
 
     $this->revokeCurrentSession($client);
-})->with('privateKeyTypeProvider');
+})->with('privateKeyTypeProvider')->skip(
+    ! Env::hasFile('KSEF_OFFLINE_CERTIFICATE_PATH_1'),
+    'The offline certificate file at the path configured by KSEF_OFFLINE_CERTIFICATE_PATH_1 is unavailable.'
+);

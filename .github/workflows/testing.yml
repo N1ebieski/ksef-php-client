@@ -107,11 +107,11 @@ jobs:
         run: ./vendor/bin/phpstan analyse --error-format=github 
 
       - name: Run Pest Architecture tests
-        run: ./vendor/bin/pest tests/Arch.php --parallel --ci
+        run: ./vendor/bin/pest tests/Arch.php --parallel --ci --fail-on-skipped
 
       - name: Run Pest Unit tests
-        run: ./vendor/bin/pest tests/Unit --parallel --ci
+        run: ./vendor/bin/pest tests/Unit --parallel --ci --fail-on-skipped
 
       - name: Run Pest Feature tests
         if: matrix.php == '8.4'
-        run: ./vendor/bin/pest tests/Feature --parallel --ci
+        run: ./vendor/bin/pest tests/Feature --parallel --ci --fail-on-skipped

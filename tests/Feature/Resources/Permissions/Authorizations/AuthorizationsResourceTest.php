@@ -194,4 +194,7 @@ test('send the RR invoice as NIP_1 as Podmiot2, check for UPO and generate QR co
 
     $this->revokeCurrentSession($client);
     $this->revokeCurrentSession($clientNip2);
-});
+})->skip(
+    ! Env::hasFile('CERTIFICATE_PATH_2'),
+    'The certificate file at the path configured by CERTIFICATE_PATH_2 is unavailable.'
+);

@@ -71,4 +71,7 @@ test('create or update internal id for NIP_4, authenticate with the seal and rev
             $this->revokeCurrentSession($session);
         }
     }
-});
+})->skip(
+    ! Env::hasFile('CERTIFICATE_PATH_4'),
+    'The certificate file at the path configured by CERTIFICATE_PATH_4 is unavailable.'
+);

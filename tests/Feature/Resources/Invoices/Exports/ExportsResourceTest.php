@@ -175,4 +175,7 @@ test('send an invoice for NIP_2 and export it as NIP_2', function (): void {
     expect($exists)->toBeInt();
 
     $zip->close();
-});
+})->skip(
+    ! Env::hasFile('CERTIFICATE_PATH_2'),
+    'The certificate file at the path configured by CERTIFICATE_PATH_2 is unavailable.'
+);

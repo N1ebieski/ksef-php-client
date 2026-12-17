@@ -171,7 +171,10 @@ test('send invoice as NIP_2 when NIP_2 gave InvoiceWrite permission', function (
 
     $this->revokeCurrentSession($clientNip1);
     $this->revokeCurrentSession($clientNip2);
-});
+})->skip(
+    ! Env::hasFile('CERTIFICATE_PATH_2'),
+    'The certificate file at the path configured by CERTIFICATE_PATH_2 is unavailable.'
+);
 
 test('send invoice as NIP_3 when NIP_3 gave canDelegate InvoiceWrite permission', function (): void {
     /** @var AbstractTestCase $this */
@@ -337,4 +340,7 @@ test('send invoice as NIP_3 when NIP_3 gave canDelegate InvoiceWrite permission'
     $this->revokeCurrentSession($clientNip1);
     $this->revokeCurrentSession($clientNip2);
     $this->revokeCurrentSession($clientNip3);
-});
+})->skip(
+    ! Env::hasFile('CERTIFICATE_PATH_3', 'CERTIFICATE_PATH_2'),
+    'A certificate file at a path configured by CERTIFICATE_PATH_2 or CERTIFICATE_PATH_3 is unavailable.'
+);

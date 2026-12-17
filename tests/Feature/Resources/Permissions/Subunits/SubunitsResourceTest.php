@@ -140,4 +140,7 @@ test('create InternalId for person', function (): void {
 
     $this->revokeCurrentSession($clientNip1);
     $this->revokeCurrentSession($clientNip2);
-});
+})->skip(
+    ! Env::hasFile('CERTIFICATE_PATH_2'),
+    'The certificate file at the path configured by CERTIFICATE_PATH_2 is unavailable.'
+);
