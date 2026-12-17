@@ -86,4 +86,7 @@ test('enrolls a certificate restricted to an organizational unit', function (): 
     } finally {
         $this->revokeCurrentSession($client);
     }
-});
+})->skip(
+    ! Env::hasFile('CERTIFICATE_PATH_2'),
+    'The certificate file at the path configured by CERTIFICATE_PATH_2 is unavailable.'
+);

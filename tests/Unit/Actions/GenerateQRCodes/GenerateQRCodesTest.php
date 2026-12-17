@@ -17,15 +17,12 @@ use N1ebieski\KSEFClient\Support\Env;
 use N1ebieski\KSEFClient\Support\Utility;
 use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaSprzedazyTowaruFixture;
 use N1ebieski\KSEFClient\ValueObjects\CertificatePath;
-use N1ebieski\KSEFClient\ValueObjects\CertificateSerialNumber;
 use N1ebieski\KSEFClient\ValueObjects\Mode;
 use N1ebieski\KSEFClient\ValueObjects\NIP;
 use N1ebieski\KSEFClient\ValueObjects\QRCode;
 use RuntimeException;
 
 test('generate qr codes by invoice hash', function (): void {
-    $certificateSerialNumber = CertificateSerialNumber::from('014651EA9FD2407C');
-
     $certificate = CertificateFactory::makeFromCertificatePath(
         CertificatePath::from(Utility::basePath(Env::string('CERTIFICATE_PATH_1')), Env::string('CERTIFICATE_PASSPHRASE_1'))
     );
@@ -64,7 +61,10 @@ test('generate qr codes by invoice hash', function (): void {
         ->toHaveProperty('raw');
 
     expect($qrCodes->code2?->raw)->toBeString();
-});
+})->skip(
+    ! Env::hasFile('CERTIFICATE_PATH_1'),
+    'The certificate file at the path configured by CERTIFICATE_PATH_1 is unavailable.'
+);
 
 test('ensure that handler does not leak the caption between subsequent calls', function (): void {
     $generateQRCodesHandler = new GenerateQRCodesHandler(
