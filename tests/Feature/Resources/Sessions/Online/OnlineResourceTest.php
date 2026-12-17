@@ -287,7 +287,4 @@ test('create an offline invoice and send it', function (PrivateKeyType $privateK
     expect($revokeCertificate)->toBe(204);
 
     $this->revokeCurrentSession($client);
-})->with('privateKeyTypeProvider')->skip(
-    ! Env::hasFile('KSEF_OFFLINE_CERTIFICATE_PATH_1'),
-    'The offline certificate file at the path configured by KSEF_OFFLINE_CERTIFICATE_PATH_1 is unavailable.'
-);
+})->with('privateKeyTypeProvider');
