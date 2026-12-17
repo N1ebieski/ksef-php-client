@@ -37,7 +37,7 @@ use ReflectionProperty;
 
 pest()->extend(UnitAbstractTestCase::class)->in('Unit');
 pest()->extend(FeatureAbstractTestCase::class)->beforeAll(function (): void {
-    if ( ! Env::hasFile('KSEF_AUTH_CERTIFICATE_PATH_1')) {
+    if ( ! Env::hasFile('CERTIFICATE_PATH_1')) {
         return;
     }
 
@@ -64,9 +64,9 @@ pest()->extend(FeatureAbstractTestCase::class)->beforeAll(function (): void {
         ]
     ]);
 })->beforeEach(function (): void {
-    if ( ! Env::hasFile('KSEF_AUTH_CERTIFICATE_PATH_1')) {
+    if ( ! Env::hasFile('CERTIFICATE_PATH_1')) {
         $this->markTestSkipped(
-            'The certificate file at the path configured by KSEF_AUTH_CERTIFICATE_PATH_1 is unavailable.'
+            'The certificate file at the path configured by CERTIFICATE_PATH_1 is unavailable.'
         );
     }
 
