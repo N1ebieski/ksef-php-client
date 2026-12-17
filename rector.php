@@ -16,8 +16,6 @@ return \Rector\Config\RectorConfig::configure()
     ->withSkip([
         \Rector\Php82\Rector\Class_\ReadOnlyClassRector::class,
         \Rector\DeadCode\Rector\Node\RemoveNonExistingVarAnnotationRector::class,
-        \Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector::class,
-        \Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector::class,
         \Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector::class => [
             __DIR__ . '/src/Actions/SignDocument/SignDocumentHandler.php'
         ],
