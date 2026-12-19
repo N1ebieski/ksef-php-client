@@ -13,12 +13,10 @@ return \Rector\Config\RectorConfig::configure()
     ->withSkip([
         \Rector\Carbon\Rector\MethodCall\DateTimeMethodCallToCarbonRector::class,
         \Rector\DeadCode\Rector\Node\RemoveNonExistingVarAnnotationRector::class,
-        \Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector::class,
         \Rector\Carbon\Rector\New_\DateTimeInstanceToCarbonRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class => [
             __DIR__ . '/src/Validator/Rules/Number/NipRule.php'
         ],
-        \Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector::class,
         \Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector::class => [
             __DIR__ . '/src/Factories/EncryptedTokenFactory.php',
             __DIR__ . '/src/Actions/SignDocument/SignDocumentHandler.php',
