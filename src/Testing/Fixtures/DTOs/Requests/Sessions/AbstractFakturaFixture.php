@@ -59,6 +59,20 @@ abstract class AbstractFakturaFixture extends BaseAbstractFixture
         return $this;
     }
 
+    public function withCorrectedKsefNumber(string $number): self
+    {
+        $this->data['fa']['korektaGroup']['daneFaKorygowanej'][0]['nrKSeFGroup']['nrKSeFFaKorygowanej'] = $number;
+
+        return $this;
+    }
+
+    public function withAdvancedKsefNumber(string $number): self
+    {
+        $this->data['fa']['fakturaZaliczkowa'][0]['nrKSeFZNGroup']['nrKSeFFaZaliczkowej'] = $number;
+
+        return $this;
+    }
+
     public function withoutPayment(): self
     {
         unset($this->data['fa']['platnosc']);
