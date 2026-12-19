@@ -10,9 +10,14 @@ use N1ebieski\KSEFClient\Actions\NormalizeXml\AddNamespaceToXml\AddNamespaceToXm
 use N1ebieski\KSEFClient\DTOs\Requests\Sessions\Faktura;
 use N1ebieski\KSEFClient\Factories\ValinorCacheFactory;
 use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\AbstractFakturaFixture;
+use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaExportFixture;
 use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaKorygujacaDaneNabywcyFixture;
+use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaKorygujacaMetodaRoznicowaFixture;
 use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaKorygujacaPozaKsefFixture;
+use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaKorygujacaRozliczajacaFixture;
 use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaKorygujacaUniwersalnaFixture;
+use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaKorygujacaWplaconaZaliczkeFixture;
+use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaRozliczajacaZaliczkeFixture;
 use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaSprzedazyTowaruFixture;
 use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaSprzedazyTowaruFpTpFixture;
 use N1ebieski\KSEFClient\Testing\Fixtures\DTOs\Requests\Sessions\FakturaSprzedazyTowaruWithFloatsFixture;
@@ -35,6 +40,7 @@ dataset('faktura fixtures', function (): array {
         'sprzedaz uslug leasing'          => new FakturaSprzedazyUslugLeasinguOperacyjnegoFixture(),
         'faktura uproszczona'             => new FakturaUproszczonaFixture(),
         'faktura w walucie obcej'         => new FakturaWWalucieObcejFixture(),
+        'faktura eksportowa'              => new FakturaExportFixture(),
         'VAT UE'                          => new FakturaZVatUEFixture(),
         'zwolnienie VAT'                  => new FakturaZwolnienieVatFixture(),
         'VAT marza'                       => new FakturaVatMarzaFixture(),
@@ -43,6 +49,10 @@ dataset('faktura fixtures', function (): array {
         'zaplata czesciowa'               => new FakturaZZaplataCzesciowaFixture(),
         'korygujaca poza KSeF'            => new FakturaKorygujacaPozaKsefFixture(),
         'korygujaca dane nabywcy'         => new FakturaKorygujacaDaneNabywcyFixture(),
+        'korygujaca metoda roznicowa'     => new FakturaKorygujacaMetodaRoznicowaFixture(),
+        'korygujaca rozliczajaca zaliczke' => new FakturaKorygujacaRozliczajacaFixture(),
+        'korygujaca wplacona zaliczke'    => new FakturaKorygujacaWplaconaZaliczkeFixture(),
+        'rozliczajaca zaliczke'           => new FakturaRozliczajacaZaliczkeFixture(),
         'korygujaca uniwersalna'          => new FakturaKorygujacaUniwersalnaFixture(),
         'z zalacznikiem'                  => new FakturaZZalacznikiemFixture(),
     ];
