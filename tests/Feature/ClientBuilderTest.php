@@ -188,7 +188,7 @@ test('auto authorization via KSEF Token', function (): void {
 
 test('test status exception', function (): void {
     /** @var AbstractTestCase $this */
-    $invalidNip = (string)((int) Env::string('NIP_1') + 1);
+    $invalidNip = (string)((int) Env::string('NIP_1') + 2);
 
     expect(fn () => $this->createClient($invalidNip))->toThrow(function (StatusException $exception): void {
         expect($exception->context)
