@@ -220,7 +220,7 @@ test('create offline invoices and send them', function (PrivateKeyType $privateK
 
         expect($response->getStatusCode())->toBe(200);
 
-        $contents = $response->getBody()->getContents();
+        $contents = html_entity_decode($response->getBody()->getContents(), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
         expect($contents)->toContain('Faktura nie została znaleziona w KSeF');
 
@@ -228,7 +228,7 @@ test('create offline invoices and send them', function (PrivateKeyType $privateK
 
         expect($response->getStatusCode())->toBe(200);
 
-        $contents = $response->getBody()->getContents();
+        $contents = html_entity_decode($response->getBody()->getContents(), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
         expect($contents)->toContain('Weryfikacja prawidłowa');
 
@@ -275,7 +275,7 @@ test('create offline invoices and send them', function (PrivateKeyType $privateK
 
         expect($response->getStatusCode())->toBe(200);
 
-        $contents = $response->getBody()->getContents();
+        $contents = html_entity_decode($response->getBody()->getContents(), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
         expect($contents)
             ->toContain('Faktura znajduje się w KSeF')
